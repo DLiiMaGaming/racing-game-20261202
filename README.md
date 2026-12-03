@@ -7,7 +7,7 @@
 An original top-down 2D circuit racer, built for make.fun's
 [Make the best racing game](https://make.fun/c/best-racing-game-20261202-2000)
 bounty (best-racing-game-20261202-2000).
-Bounty page: https://make.fun/bounty/best-racing-game-20261202-2000
+Bounty page: [best-racing-game-20261202-2000](https://make.fun/bounty/best-racing-game-20261202-2000)
 No network, no build step: open
 `game/index.html` in desktop Chrome and race.
 
