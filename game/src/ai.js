@@ -52,7 +52,14 @@ export function driveRival(driver, samples, playerCar, dt) {
   // Rubber-band: a rival behind the player finds a little extra pace,
   // one ahead eases off, so the pack stays bunched all race.
   const behind = car.totalProgress < playerCar.totalProgress;
-  const pace = driver.def.pace * (behind ? 1.045 : 0.975) * driver.aggression;
+  // Gap-scaled rubber-band (v2): the further the field has split, the
+  // harder it pulls back together — a rival far ahead eases off up to
+  // 12%, one far behind hunts up to 10% harder, so the race is never
+  // decided by lap 3 and the pack stays bunched to the flag.
+  const gap = Math.abs(playerCar.totalProgress - car.totalProgress); // laps
+  const hunt = behind ? 1 + Math.min(0.10, gap * 0.15) : 1;
+  const ease = !behind ? 1 - Math.min(0.12, gap * 0.15) : 1;
+  const pace = driver.def.pace * (behind ? 1.045 : 0.975) * driver.aggression * hunt * ease;
   const top = car.topSpeed * pace;
   const wantSpeed = Math.min(top, cornerSpeed(samples, car.sampleIdx));
 
